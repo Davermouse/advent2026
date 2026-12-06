@@ -6,10 +6,9 @@ C   IO Errors group
     REPLACE IO BY "10";
 
     DECLARE COUNTS ARRAY(1000) INTEGER INITIAL(0);
-    DECLARE INTEGER INITIAL(0), I, IDX, M1, M2, M3, O1, O2, O3;
-    DECLARE OUT DOUBLE;
 
-    WRITE(PRINTER) 'Advent of Code day 1!';
+ READ_INPUT: PROCEDURE;
+    DECLARE INTEGER INITIAL(0), I, IDX;
 
     ON ERROR$(IO:5) GO TO EOF;
 
@@ -19,7 +18,7 @@ C   IO Errors group
         COUNTS$I = COUNTS$I + 1;
         IDX = IDX + 1;
 
-        WRITE(PRINTER) 'IDX = ', IDX, 'I = ', I, 'COUNT = ', COUNTS$I;
+C        WRITE(PRINTER) 'IDX = ', IDX, 'I = ', I, 'COUNT = ', COUNTS$I;
 
     END;
 
@@ -27,8 +26,13 @@ C   IO Errors group
     ON ERROR$(IO:5) SYSTEM;
     
     WRITE(PRINTER) 'Rows read =', IDX;
+ CLOSE READ_INPUT;
 
-    DO FOR TEMPORARY N = 0 TO 1000;
+ PART_1: PROCEDURE;
+    DECLARE INTEGER INITIAL(0), M1, M2, M3, O1, O2, O3;
+    DECLARE OUT INTEGER DOUBLE;
+
+     DO FOR TEMPORARY N = 0 TO 1000;
         TEMPORARY C SCALAR;
         C = COUNTS$N;
          
@@ -58,6 +62,51 @@ C   IO Errors group
     WRITE(PRINTER) 'M3 = ', M3, 'O3 = ', O3;
 
     WRITE(PRINTER) 'Part 1 = ', OUT;
+ CLOSE PART_1;
+
+ PART_2: PROCEDURE;
+    DECLARE INTEGER INITIAL(999), L1, L2, L3, O1, O2, O3;
+    DECLARE OUT INTEGER DOUBLE;
+
+     DO FOR TEMPORARY N = 0 TO 1000;
+        TEMPORARY C SCALAR;
+        C = COUNTS$N;
+
+        IF C = 0 THEN REPEAT;
+         
+        IF C < L1 THEN DO;
+            L3 = L2;
+            O3 = O2;
+            L2 = L1;
+            O2 = O1;
+            L1 = C;
+            O1 = N;
+        END;
+        ELSE IF C < L2 THEN DO;
+            L3 = L2;
+            O3 = O2;
+            L2 = C;
+            O2 = N;
+        END;
+        ELSE IF C < L3 THEN DO;
+            L3 = C;
+            O3 = N;
+        END;
+    END;
+
+    OUT = O1 O2 O3;
+    WRITE(PRINTER) 'L1 = ', L1, 'O1 = ', O1;
+    WRITE(PRINTER) 'L2 = ', L2, 'O2 = ', O2;
+    WRITE(PRINTER) 'L3 = ', L3, 'O3 = ', O3;
+
+    WRITE(PRINTER) 'Part 2 = ', OUT;
+ CLOSE PART_2;
+
+    WRITE(PRINTER) 'Advent of Code day 1!';
+
+    CALL READ_INPUT;    
+    CALL PART_1;
+    CALL PART_2;
 
     WRITE(PRINTER) 'THE END';
  CLOSE DAY_1;
