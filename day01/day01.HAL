@@ -1,0 +1,63 @@
+ DAY_1: PROGRAM;
+    REPLACE PRINTER BY "6";
+    REPLACE INPUT BY "5";
+
+C   IO Errors group
+    REPLACE IO BY "10";
+
+    DECLARE COUNTS ARRAY(1000) INTEGER INITIAL(0);
+    DECLARE INTEGER INITIAL(0), I, IDX, M1, M2, M3, O1, O2, O3;
+    DECLARE OUT DOUBLE;
+
+    WRITE(PRINTER) 'Advent of Code day 1!';
+
+    ON ERROR$(IO:5) GO TO EOF;
+
+    DO WHILE TRUE;
+        READ(INPUT) I;
+
+        COUNTS$I = COUNTS$I + 1;
+        IDX = IDX + 1;
+
+        WRITE(PRINTER) 'IDX = ', IDX, 'I = ', I, 'COUNT = ', COUNTS$I;
+
+    END;
+
+ EOF:
+    ON ERROR$(IO:5) SYSTEM;
+    
+    WRITE(PRINTER) 'Rows read =', IDX;
+
+    DO FOR TEMPORARY N = 0 TO 1000;
+        TEMPORARY C SCALAR;
+        C = COUNTS$N;
+         
+        IF C > M1 THEN DO;
+            M3 = M2;
+            O3 = O2;
+            M2 = M1;
+            O2 = O1;
+            M1 = C;
+            O1 = N;
+        END;
+        ELSE IF C > M2 THEN DO;
+            M3 = M2;
+            O3 = O2;
+            M2 = C;
+            O2 = N;
+        END;
+        ELSE IF C > M3 THEN DO;
+            M3 = C;
+            O3 = N;
+        END;
+    END;
+
+    OUT = O1 O2 O3;
+    WRITE(PRINTER) 'M1 = ', M1, 'O1 = ', O1;
+    WRITE(PRINTER) 'M2 = ', M2, 'O2 = ', O2;
+    WRITE(PRINTER) 'M3 = ', M3, 'O3 = ', O3;
+
+    WRITE(PRINTER) 'Part 1 = ', OUT;
+
+    WRITE(PRINTER) 'THE END';
+ CLOSE DAY_1;
