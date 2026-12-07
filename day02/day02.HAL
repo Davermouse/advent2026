@@ -1,0 +1,62 @@
+ DAY_2: PROGRAM;
+    REPLACE PRINTER BY "6";
+    REPLACE INPUT BY "5";
+
+C   IO Errors group
+    REPLACE IO BY "10";
+
+ COLOUR_TO_NUM: FUNCTION(C) INTEGER;
+    DECLARE CHARACTER(*),C;
+
+    IF C = 'r' THEN RETURN 0;
+    IF C = 'o' THEN RETURN 1;
+    IF C = 'y' THEN RETURN 2;
+    IF C = 'g' THEN RETURN 3;
+    IF C = 'b' THEN RETURN 4;
+    IF C = 'i' THEN RETURN 5;
+    IF C = 'v' THEN RETURN 6;
+
+    RETURN -1;
+ CLOSE COLOUR_TO_NUM;
+
+ READ_INPUT: PROCEDURE;
+    DECLARE INTEGER INITIAL(0), IDX, POS, CMD, STEPS;
+    DECLARE CHARACTER(1), I;
+
+    ON ERROR$(IO:5) GO TO EOF;
+
+    DO WHILE TRUE;
+        READ(INPUT) I;
+
+        CMD = COLOUR_TO_NUM(I);
+
+        IF CMD = POS THEN STEPS = STEPS + 6;
+        ELSE IF CMD > POS THEN DO;
+            STEPS = STEPS + CMD - POS;
+            POS = CMD;
+        END;
+        ELSE DO;
+            STEPS = STEPS + (6 - POS) + CMD;
+            POS = CMD;
+        END;
+
+        IDX = IDX + 1;
+
+C        WRITE(PRINTER) 'CMD = ', CMD, 'POS = ', POS, 'STEPS = ', STEPS;
+
+    END;
+
+ EOF:
+    ON ERROR$(IO:5) SYSTEM;
+    
+    WRITE(PRINTER) 'Rows read =', IDX;
+    WRITE(PRINTER) 'STEPS = ', STEPS;
+
+ CLOSE READ_INPUT;
+
+    WRITE(PRINTER) 'Advent of Code day 2!';
+
+    CALL READ_INPUT;
+
+    WRITE(PRINTER) 'THE END';
+ CLOSE DAY_2;
