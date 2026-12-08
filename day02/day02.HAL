@@ -4,6 +4,7 @@
 
 C   IO Errors group
     REPLACE IO BY "10";
+    DECLARE COUNTS ARRAY(7) INTEGER INITIAL(0);
 
  COLOUR_TO_NUM: FUNCTION(C) INTEGER;
     DECLARE CHARACTER(*),C;
@@ -13,8 +14,7 @@ C   IO Errors group
     IF C = 'y' THEN RETURN 2;
     IF C = 'g' THEN RETURN 3;
     IF C = 'b' THEN RETURN 4;
-    IF C = 'i' THEN RETURN 5;
-    IF C = 'v' THEN RETURN 6;
+    IF C = 'v' THEN RETURN 5;
 
     RETURN -1;
  CLOSE COLOUR_TO_NUM;
@@ -41,6 +41,7 @@ C   IO Errors group
         END;
 
         IDX = IDX + 1;
+        COUNTS$(CMD+1) = COUNTS$(CMD+1) + 1;
 
 C        WRITE(PRINTER) 'CMD = ', CMD, 'POS = ', POS, 'STEPS = ', STEPS;
 
@@ -54,9 +55,24 @@ C        WRITE(PRINTER) 'CMD = ', CMD, 'POS = ', POS, 'STEPS = ', STEPS;
 
  CLOSE READ_INPUT;
 
+   PART_2: PROCEDURE;
+    DECLARE INTEGER INITIAL(0), STEPS;
+    WRITE(PRINTER) 'Part 2!';
+    STEPS = COUNTS$1 6;
+    
+    STEPS = STEPS + 5 + (COUNTS$2 - 1) 6; 
+    STEPS = STEPS + 5 + (COUNTS$3 - 1) 6;
+    STEPS = STEPS + 5 + (COUNTS$4 - 1) 6;
+    STEPS = STEPS + 5 + (COUNTS$5 - 1) 6;
+    STEPS = STEPS + 5 + (COUNTS$6 - 1) 6;
+    
+    WRITE(PRINTER) 'STEPS = ', STEPS;
+ CLOSE PART_2;
+
     WRITE(PRINTER) 'Advent of Code day 2!';
 
     CALL READ_INPUT;
+    CALL PART_2;
 
     WRITE(PRINTER) 'THE END';
  CLOSE DAY_2;
